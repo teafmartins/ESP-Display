@@ -75,6 +75,10 @@ Under Security, view, copy or change the API token after signing in. Changing it
 
 ## Web administration
 
+![Network, display and time settings in the ESP Display backoffice](docs/backoffice-network.png)
+
+*Example from ESP Display Administration v0.2.2.*
+
 - Dashboard: device status, RAM/PSRAM, Flash/LittleFS, Wi-Fi, CPU, internal chip temperature, uptime, reset reason, NTP, image/TTL, counters, BMP framebuffer screenshot and device identification (flash backlight for 5 seconds).
 - Network / Display / Time: edit network, initial token, standby mode, overlays, backlight schedule, NTP, POSIX time zone, syslog and logging. Saving reboots. Mainland Portugal: `WET0WEST,M3.5.0/1,M10.5.0`. Use an internal NTP server IP if Internet access is unavailable. NTP is a client, not a server. Manual time requires NTP disabled and is not guaranteed after power loss.
 - Images: upload PNG/RGB565, HTML/text, manage PNG assets, test TTL, upload standby PNG, restore standby, control backlight.
@@ -129,6 +133,10 @@ Administrator (session; CSRF for writes): GET `/config`, `/logs`, `/files`, `/ti
 `/firmware` accepts OTA.bin with `application/octet-stream` and optional `X-Firmware-SHA256`. Programmatic admin: POST `/login` with `{"user":"admin","password":"..."}`, retain cookie and use returned `X-CSRF-Token` for writes. POST `/logout` ends session. GET `/session` obtains CSRF for active session.
 
 ## Experimental static HTML
+
+![Loading dock display with truck registration, loading progress and a validation QR code](docs/html-loading-dock.png)
+
+*Example of an HTML layout sent to the ESP32.*
 
 Not a browser. Local rendering only, no JavaScript, external CSS or arbitrary server access. Coordinates relative to parent in pixels (`left`, `top`, `width`, `height`), preferably explicit. Supported tags: `html`, `body`, `div`, `p`, `span`, `h1/h2/h3`, `b/strong`, `br`, `img`, `progress`, `qrcode`, `table/tr/td/th` (explicit positioning, no table algorithm). Inline CSS: color, solid background (`background` / `background-color`), font size, padding, dimensions, `border-width`, `border-color`; simple percentage dimensions. Bitmap ASCII font, approximate multiples of 12 px; non-ASCII replaced with ?, no external fonts, distinct font weights, flex/grid, full CSS margins, CSS background images or full automatic layout. Avoid overlap. Unsupported tags fail; unknown CSS properties ignored. Use lowercase tags, explicit closing tags except img/br/progress/qrcode, quoted attributes.
 
