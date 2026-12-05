@@ -1,3 +1,33 @@
+# ESP Display – Universal Remote Display Firmware
+
+**ESP Display** is a custom firmware developed for the Waveshare ESP32-S3 Touch LCD 5", transforming the device into a standalone graphical display remotely controlled through a REST API.
+
+## Main features
+
+- **Remote content display:** Receive PNG, JPEG, RGB565, simplified HTML and plain text through HTTP POST requests.
+- **Advanced graphics:** Image resizing, PNG transparency, anti-aliased fonts and native QR code generation.
+- **Image library:** Store and reuse images directly within HTML layouts.
+- **Content expiration:** Individual display duration defined in each HTTP request.
+- **Web administration:** Password-protected management interface.
+- **API security:** Configurable authentication token.
+- **Network configuration:** Wi-Fi, DHCP, static IP, gateway and DNS.
+- **Time synchronization:** Configurable NTP servers and time zones.
+- **System monitoring:** CPU, temperature, RAM, PSRAM, storage and network information.
+- **Logging and diagnostics:** Remote log management, statistics and maintenance tools.
+- **Advanced LCD settings:** Configurable pixel clock and display buffer parameters.
+- **Standby management:** Custom standby image, black screen or backlight off.
+- **Remote screenshot:** View the current screen content.
+- **Configuration backup and restore.**
+- **OTA firmware updates.**
+
+All firmware and configuration data are stored in internal flash memory, with no SD card required.
+
+## Purpose
+
+To provide a **universal, standalone and remotely managed display solution**, easily integrated with industrial systems, ERP applications, logistics platforms, production monitoring and other business applications, without embedding business logic in the device itself.
+
+---
+
 # ESP Display v0.2.4 — stability and PNG transparency
 
 - Advanced Display Settings under Network / Display / Time: pixel clock 12/16/18/21 MHz, bounce buffers 10/20/30 lines, optional DMA restart at next VSYNC after each presentation, image background color. Save and reboot. Defaults: 16 MHz and 20 lines, single framebuffer. If allocation fails the driver retries with 16 MHz and 10 lines. Status reports effective settings. This does not implement double buffering or guarantee flicker elimination.
